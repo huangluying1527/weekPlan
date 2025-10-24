@@ -1,0 +1,124 @@
+<view class="container">
+  <view class="section">
+    <view class="row" style="justify-content: space-between; align-items: center;">
+      <view class="section-title">任务管理</view>
+      <button size="mini" type="primary" bindtap="onAddTaskPlusTap">+</button>
+    </view>
+
+    <block wx:for="{{tasks}}" wx:key="id">
+      <view class="card">
+        <view class="row" style="justify-content: space-between;" bindtap="onTaskItemTap" bindlongpress="onTaskItemLongPress" data-id="{{item.id}}">
+          <view class="title">{{item.name}} <text class="meta">（{{item.enabled? '启用':'停用'}}）</text></view>
+          <view class="chips">
+            <view class="chip">积分：{{item.pointsPerCompletion}}</view>
+            <view class="chip">周目标：{{item.weeklyTargetCount}}</view>
+            <view class="chip">时间：{{item.startDate}} ~ {{item.endDate || '永久'}} </view>
+            <view class="chip" wx:if="{{item.isExtraBonus}}">额外加分</view>
+            <view class="toggle {{item.enabled ? 'on':'off'}}" data-id="{{item.id}}" catchtap="onTaskToggleTap">{{item.enabled ? '启用' : '停用'}}</view>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="section">
+    <view class="row" style="justify-content: space-between; align-items: center;">
+      <view class="section-title">积分兑换管理</view>
+      <button size="mini" type="primary" bindtap="onAddRedeemPlusTap">+</button>
+    </view>
+
+    <block wx:for="{{redeemItems}}" wx:key="id">
+      <view class="card">
+        <view class="row" style="justify-content: space-between;" bindtap="onRedeemItemTap" bindlongpress="onRedeemItemLongPress" data-id="{{item.id}}">
+          <view class="title">{{item.title}} <text class="meta">（{{item.enabled? '启用':'停用'}}）</text></view>
+          <view class="chips">
+            <view class="chip">消耗：{{item.cost}}</view>
+            <view class="toggle {{item.enabled ? 'on':'off'}}" data-id="{{item.id}}" catchtap="onRedeemToggleTap">{{item.enabled ? '启用' : '停用'}}</view>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="section">
+    <view class="section-title">全勤积分配置</view>
+    <view class="card">
+      <view class="chips">
+        <view class="chip">周全勤奖励分值</view>
+        <input type="number" value="{{bonusPointsDraft}}" bindinput="onBonusPointsInput" style="width: 160rpx;"/>
+        <button size="mini" type="primary" bindtap="onSaveBonusPointsTap">保存</button>
+      </view>
+      <view class="meta">当前生效：{{user.settings.weeklyFullBonusPoints || 0}} 积分</view>
+
+  <!-- 新增任务弹层 -->
+  <block wx:if="{{showAddTaskModal}}">
+    <view class="modal-mask" catchtap="onAddTaskModalCancel">
+      <view class="modal" catchtap="noop">
+        <view class="title">{{editingTaskId ? '编辑任务' : '新增任务'}}</view>
+        <view class="row">
+          <input placeholder="任务名称" value="{{newTask.name}}" bindinput="onNewTaskNameInput"/>
+        </view>
+        <view class="chips">
+          <view class="chip">每次积分</view>
+          <input type="number" value="{{newTask.pointsPerCompletion}}" bindinput="onNewTaskPointsInput" style="width: 160rpx;"/>
+          <view class="chip">周目标次数</view>
+          <input type="number" value="{{newTask.weeklyTargetCount}}" bindinput="onNewTaskWeeklyInput" style="width: 160rpx;"/>
+        </view>
+        <view class="chips">
+          <view class="chip">开始</view>
+          <picker mode="date" value="{{newTask.startDate}}" bindchange="onNewTaskStartDateChange">
+            <view class="chip">{{newTask.startDate || '请选择日期'}}</view>
+          </picker>
+          <view class="chip">结束</view>
+          <picker mode="date" value="{{newTask.endDate}}" bindchange="onNewTaskEndDateChange">
+            <view class="chip">{{newTask.endDate || '永久'}}</view>
+          </picker>
+        </view>
+        <view class="chips">
+          <view class="chip">额外加分任务</view>
+          <view class="toggle {{newTask.isExtraBonus ? 'on':'off'}}" catchtap="onNewTaskExtraToggleTap">{{newTask.isExtraBonus ? '是' : '否'}}</view>
+        </view>
+        <view class="row" style="gap: 12rpx; justify-content: flex-end;">
+          <button size="mini" bindtap="onAddTaskModalCancel">取消</button>
+          <button size="mini" type="primary" bindtap="onAddTaskModalConfirm">{{editingTaskId ? '保存' : '添加'}}</button>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 新增兑换项弹层 -->
+  <block wx:if="{{showAddRedeemModal}}">
+    <view class="modal-mask" catchtap="onAddRedeemModalCancel">
+      <view class="modal" catchtap="noop">
+        <view class="title">{{editingRedeemId ? '编辑兑换项' : '新增兑换项'}}</view>
+        <view class="row">
+          <input placeholder="标题" value="{{newRedeem.title}}" bindinput="onNewRedeemTitleInput"/>
+        </view>
+        <view class="chips">
+          <view class="chip">消耗积分</view>
+          <input type="number" value="{{newRedeem.cost}}" bindinput="onNewRedeemCostInput" style="width: 160rpx;"/>
+          <view class="chip">描述</view>
+          <input value="{{newRedeem.description}}" bindinput="onNewRedeemDescInput" style="width: 300rpx;"/>
+        </view>
+        <view class="row" style="gap: 12rpx; justify-content: flex-end;">
+          <button size="mini" bindtap="onAddRedeemModalCancel">取消</button>
+          <button size="mini" type="primary" bindtap="onAddRedeemModalConfirm">{{editingRedeemId ? '保存' : '添加'}}</button>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>
+  </view>
+
+  <view class="section">
+     <view class="card">
+       <view class="chips">
+         <button size="mini" type="primary" bindtap="onExportConfigTap">导出管理数据为JSON</button>
+         <button size="mini" bindtap="onCopyDefaultsModuleTap">复制 defaults.js 内容</button>
+          </view>
+          <block wx:if="{{exportPath}}">
+            <view class="meta">已生成到：{{exportPath}}</view>
+          </block>
+     </view>
+   </view>
+</view>

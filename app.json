@@ -1,0 +1,28 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/history/index",
+    "pages/stats/index",
+    "pages/redeem/index",
+    "pages/manage/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "习惯打卡",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f7f7f7"
+  },
+  "tabBar": {
+    "color": "#666666",
+    "selectedColor": "#000000",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/home/index", "text": "首页" },
+      { "pagePath": "pages/history/index", "text": "时间轴" },
+      { "pagePath": "pages/stats/index", "text": "统计" },
+      { "pagePath": "pages/redeem/index", "text": "积分兑换" }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

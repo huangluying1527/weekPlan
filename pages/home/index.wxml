@@ -1,0 +1,89 @@
+<view class="container">
+  <view class="card">
+    <view class="row">
+      <view class="header-title"><icon type="success_no_circle" size="22" style="vertical-align: middle; margin-right: 6rpx;"/> 我的积分</view>
+      <view class="header-title primary">{{userInfo.totalPoints || 0}}</view>
+    </view>
+    <view class="header-sub">本周已完成 {{weeklySummaryCount}} 次 · 完成度 {{weeklyPercentTotal}}%</view>
+  </view>
+
+  <view class="section-title">今日任务</view>
+  <view class="card">
+    <view class="title">今日概览</view>
+    <view class="chips">
+      <view class="chip">任务数：{{todayTotalTasks}}</view>
+      <view class="chip">已打卡：{{todayCompletedCount}}</view>
+      <view class="chip">待完成：{{todayRemaining}}</view>
+      <view class="chip">本周达成：{{weeklyGoalsReachedCount}}</view>
+    </view>
+    <view class="meta hero-quote">{{heroQuote}}</view>
+  </view>
+  <block wx:for="{{viewTasksRegular}}" wx:key="id">
+    <view class="card {{(item.todayCount || 0) > 0 ? 'status-checked' : 'status-not-checked'}}"
+      data-id="{{item.id}}"
+      bindtouchstart="onTouchStart"
+      bindtouchmove="onTouchMove"
+      bindtouchend="onTouchEnd"
+      bindtap="onCardTap">
+      <view class="row">
+        <view class="col" style="flex:1;">
+          <view class="title">{{item.name}}</view>
+          <view class="chips">
+            <view class="chip">每次 +{{item.pointsPerCompletion}}</view>
+            <view class="chip">今日 {{item.todayCount}}</view>
+
+          </view>
+          <view class="progress {{item.weeklyGoalReached ? 'success' : ''}}">
+            <view class="progress-bar" style="width: {{item.weeklyPercent}}%;"></view>
+          </view>
+          <view class="meta" style="text-align: right; margin-top: 6rpx;">{{item.weeklyCount}}/{{item.weeklyTargetCount}}</view>
+        </view>
+      </view>
+
+      <view wx:if="{{swipeShown[item.id]}}" class="undo-overlay" catchtap="onUndoTap" data-id="{{item.id}}">
+        <view class="undo-btn" style="opacity: {{(item.todayCount || 0) > 0 ? 1 : 0.5}};">撤销 ↺</view>
+      </view>
+    </view>
+  </block>
+
+  <block wx:if="{{hasExtraTasks}}">
+    <view class="section-title">额外加分任务</view>
+    <view class="meta" style="margin: 6rpx 0 12rpx 24rpx; color: #888;">不计入周全勤奖励</view>
+    <block wx:for="{{viewTasksExtra}}" wx:key="id">
+      <view class="card {{(item.todayCount || 0) > 0 ? 'status-checked' : 'status-not-checked'}}"
+        data-id="{{item.id}}"
+        bindtouchstart="onTouchStart"
+        bindtouchmove="onTouchMove"
+        bindtouchend="onTouchEnd"
+        bindtap="onCardTap">
+        <view class="row">
+          <view class="col" style="flex:1;">
+            <view class="title">{{item.name}}</view>
+            <view class="chips">
+              <view class="chip">每次 +{{item.pointsPerCompletion}}</view>
+              <view class="chip">今日 {{item.todayCount}}</view>
+
+            </view>
+            <view class="progress {{item.weeklyGoalReached ? 'success' : ''}}">
+              <view class="progress-bar" style="width: {{item.weeklyPercent}}%;"></view>
+            </view>
+            <view class="meta" style="text-align: right; margin-top: 6rpx;">{{item.weeklyCount}}/{{item.weeklyTargetCount}}</view>
+          </view>
+        </view>
+
+        <view wx:if="{{swipeShown[item.id]}}" class="undo-overlay" catchtap="onUndoTap" data-id="{{item.id}}">
+          <view class="undo-btn" style="opacity: {{(item.todayCount || 0) > 0 ? 1 : 0.5}};">撤销 ↺</view>
+        </view>
+      </view>
+    </block>
+  </block>
+  <view class="section">
+    <view class="card">
+      <view class="row" style="justify-content: space-between;">
+        <view class="title">管理</view>
+        <button size="mini" type="primary" bindtap="onManageTap">进入</button>
+      </view>
+      <view class="meta">配置任务、兑换项和全勤积分</view>
+    </view>
+  </view>
+</view>

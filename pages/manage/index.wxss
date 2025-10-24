@@ -1,0 +1,15 @@
+.divider{height:1px;background:#eee;margin:12rpx 0;}
+.modal-mask{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;z-index:999;}
+.modal{width:92%;max-width:680rpx;background:#fff;border-radius:16rpx;padding:24rpx;box-shadow:0 12rpx 36rpx rgba(0,0,0,0.12);}
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36rpx;
+  padding: 0 12rpx;
+  border-radius: 18rpx;
+  font-size: 22rpx;
+  color: #fff;
+}
+.toggle.on { background-color: #07c160; }
+.toggle.off { background-color: #e64340; }

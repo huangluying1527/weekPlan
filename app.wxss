@@ -1,0 +1,123 @@
+/* 全局基础样式优化 */
+page {
+  background: #f5f7fb;
+  color: #333;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei";
+}
+
+/* 颜色体系 */
+.primary { color: #2F80ED; }
+.success { color: #27AE60; }
+.warning { color: #F2C94C; }
+.muted { color: #7A7A7A; }
+
+.container { padding: 24rpx; }
+
+.card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0,0,0,0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+.title { font-size: 32rpx; font-weight: 600; }
+.meta { margin-top: 8rpx; color: #777; font-size: 24rpx; }
+.section-title { font-size: 28rpx; font-weight: 500; margin: 24rpx 0 12rpx; }
+
+.row { display: flex; align-items: center; justify-content: space-between; }
+.col { display: flex; flex-direction: column; }
+
+/* 状态色块 */
+.status-not-checked { background-color: #FFF9C4; }
+.status-checked { background-color: #C8E6C9; }
+
+/* 芯片 */
+.chips { display: flex; gap: 12rpx; flex-wrap: wrap; margin-top: 8rpx; }
+.chip { font-size: 22rpx; padding: 6rpx 12rpx; border-radius: 999rpx; background: #f1f3f7; color: #555; }
+.chip.success { background: #E8F7ED; color: #27AE60; }
+.chip.warning { background: #FFF3CD; color: #8A6D3B; }
+
+/* 进度条 */
+.progress { width: 100%; height: 16rpx; background: #EEF2F7; border-radius: 12rpx; overflow: hidden; margin-top: 12rpx; }
+.progress-bar { height: 100%; background: #2F80ED; border-radius: 12rpx; }
+.progress.success .progress-bar { background: #27AE60; }
+
+/* 时间轴 */
+.timeline { position: relative; padding-left: 0; }
+.timeline:before { content: ''; position: absolute; top: 10rpx; bottom: 10rpx; left: 32rpx; width: 4rpx; background: #E0E0E0; border-radius: 2rpx; z-index: 0; }
+.timeline-item { position: relative; padding: 16rpx 0 16rpx 72rpx; z-index: 1; }
+.timeline-dot { position: absolute; left: 24rpx; top: 24rpx; width: 16rpx; height: 16rpx; background: #2F80ED; border-radius: 50%; box-shadow: 0 2rpx 6rpx rgba(47,128,237,0.3); z-index: 2; }
+.timeline-item .content { margin-left: 0; }
+
+/* 按钮微调 */
+button[size="mini"] { margin: 4rpx 0; }
+
+/* 撤销浮层样式 */
+.undo-overlay {
+  position: absolute;
+  right: 12rpx;
+  top: 12rpx;
+  bottom: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 16rpx;
+  background: rgba(255,255,255,0.9);
+  border-radius: 16rpx;
+}
+.undo-btn {
+  background-color: #EB5757;
+  color: #fff;
+  padding: 12rpx 24rpx;
+  border-radius: 999rpx;
+}
+
+/* 选中标签高亮 */
+.chip.primary {
+  background-color: #2F80ED;
+  color: #fff;
+}
+
+/* 时间轴模块底色（扁平） */
+.timeline { background: #FCFCFD; border: 1rpx solid #eee; border-radius: 16rpx; padding: 12rpx 12rpx 12rpx 0; }
+.timeline .title { margin-bottom: 12rpx; }
+.timeline-dot { background: #FFD8CC; }
+
+/* 简易柱状图样式（马卡龙） */
+.chart-bars { display: flex; align-items: flex-end; gap: 10rpx; height: 160rpx; padding: 14rpx 0; }
+.chart-col { display: flex; flex-direction: column; align-items: center; }
+.chart-bar { width: 22rpx; background: #A8D8EA; border-radius: 10rpx; }
+.chart-label { margin-top: 6rpx; font-size: 22rpx; color: #9AA0A6; }
+/* 马卡龙色板 */
+.macaron-pink { background-color: #FFB3B3; }
+.macaron-mint { background-color: #BDEDD2; }
+.macaron-lavender { background-color: #D7C3FA; }
+.macaron-lemon { background-color: #FFE6A7; }
+.macaron-blue { background-color: #A8D8EA; }
+.macaron-peach { background-color: #FFD8CC; }
+
+/* 活泼扁平马卡龙风格 */
+.card { box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.04); border-radius: 16rpx; }
+/* 注意：首页打卡进度条颜色不调整，保持现状 */
+.progress .progress-bar { transition: width 240ms ease; }
+
+.chip.success { background: #E8F9F1; color: #219653; }
+.chip.warning { background: #FFF3E0; color: #F2994A; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6rpx);} to { opacity: 1; transform: translateY(0);} }
+.undo-overlay { animation: fadeIn 160ms ease; }
+
+/* 首页激励语 */
+.hero-quote { color: #8B8B8B; font-style: italic; margin-top: 8rpx; }
+
+/* 页头 */
+.header-title { font-size: 34rpx; font-weight: 700; }
+.header-sub { font-size: 24rpx; color: #6D6D6D; margin-top: 6rpx; }
+
+/* 时间轴：将竖线限定在 items 区域，从“当日之星”下方开始 */
+.timeline:before { display: none; }
+.timeline-items { position: relative; }
+.timeline-items:before { content: ''; position: absolute; top: 0; bottom: 0; left: 32rpx; width: 4rpx; background: #E0E0E0; border-radius: 2rpx; z-index: 0; }
+.timeline .title, .timeline .chips, .timeline .meta { position: relative; z-index: 1; }

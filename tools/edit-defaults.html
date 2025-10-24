@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>defaults.js 编辑工具（可选）</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; margin: 16px; }
+    header { margin-bottom: 12px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    textarea { width: 100%; min-height: 280px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 12px; }
+    button { padding: 6px 12px; cursor: pointer; }
+    .muted { color: #666; font-size: 12px; }
+    .ok { color: #0a7; }
+    .warn { color: #d33; }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>编辑 defaults.js（可选工具）</h2>
+    <p class="muted">此工具用于在浏览器中编辑和校验 <code>data/defaults.js</code>，支持下载或（兼容情况下）直接写回文件。</p>
+  </header>
+
+  <section class="row">
+    <div>
+      <button id="btn-load">从项目读取（只读）</button>
+      <button id="btn-validate">校验 JSON</button>
+      <button id="btn-export">下载为 defaults.js</button>
+      <button id="btn-copy">复制为模块文本</button>
+      <button id="btn-save">写回文件（需要浏览器支持）</button>
+    </div>
+    <div id="status" class="muted"></div>
+  </section>
+
+  <section>
+    <h4>JSON 内容</h4>
+    <textarea id="json" placeholder="{" + "\n  \"tasks\": [],\n  \"redeemItems\": [],\n  \"weeklyFullBonusPoints\": 20\n}" ></textarea>
+  </section>
+
+  <section>
+    <h4>说明</h4>
+    <ul>
+      <li>“从项目读取”会尝试请求 <code>/data/defaults.js</code>，并将模块文本转换为 JSON。</li>
+      <li>“校验 JSON”会检查必要字段与类型。</li>
+      <li>“下载为 defaults.js”会生成 <code>module.exports = ...</code> 的文件并下载。</li>
+      <li>“写回文件”依赖浏览器的 File System Access API，选择本地 <code>data/defaults.js</code> 后保存。</li>
+    </ul>
+  </section>
+
+  <script src="./edit-defaults.js"></script>
+</body>
+</html>

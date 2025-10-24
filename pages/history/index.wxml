@@ -1,0 +1,27 @@
+<view class="section">
+  <view class="section-title"><icon type="waiting" size="22" style="vertical-align: middle; margin-right: 6rpx;"/> 历史打卡</view>
+  <block wx:for="{{groups}}" wx:key="date">
+    <view class="card timeline">
+      <view class="title">{{item.date}}（{{item.weekday}}）</view>
+      <view class="chips" style="margin-bottom: 8rpx;">
+        <view class="chip"><icon type="success" size="18" style="vertical-align: middle; margin-right: 6rpx;"/> 当日打卡：{{item.count}}次</view>
+        <view class="chip"><icon type="info" size="18" style="vertical-align: middle; margin-right: 6rpx;"/> 当日积分：+{{item.totalPoints}}</view>
+      </view>
+      <view class="meta" style="margin-bottom: 6rpx;">当日之星：{{item.bestTaskName || '—'}} </view>
+      <view class="timeline-items">
+        <block wx:for="{{item.items}}" wx:key="index">
+          <view class="timeline-item">
+            <view class="timeline-dot"></view>
+            <view class="timeline-content">
+              <view class="meta">{{item.time}}</view>
+              <view class="title">{{item.taskName}}</view>
+              <view class="chips">
+                <view class="chip">+{{item.points}}积分</view>
+              </view>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+  </block>
+</view>

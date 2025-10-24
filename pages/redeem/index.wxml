@@ -1,0 +1,66 @@
+<view class="container">
+  <view class="card">
+    <view class="row">
+      <view class="header-title">我的积分</view>
+      <view class="header-title primary">{{user.totalPoints || 0}}</view>
+    </view>
+    <view class="header-sub">选择心仪奖励进行兑换</view>
+  </view>
+
+  <view class="card">
+    <view class="chips">
+      <view class="chip">累计兑换：{{totalRedeemCount}}次</view>
+      <view class="chip">累计消耗：{{totalRedeemSpent}}积分</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="title">积分规则</view>
+    <view class="chips">
+      <view class="chip"><icon type="info" size="18" style="vertical-align: middle; margin-right: 6rpx;"/> 完成任务：获得对应积分</view>
+      <view class="chip"><icon type="info" size="18" style="vertical-align: middle; margin-right: 6rpx;"/> 撤销打卡：扣回积分</view>
+      <view class="chip"><icon type="info" size="18" style="vertical-align: middle; margin-right: 6rpx;"/> 周全勤奖励：当周每个任务都达到周目标，额外 +{{bonusPoints}} 积分</view>
+      <view class="chip"><icon type="info" size="18" style="vertical-align: middle; margin-right: 6rpx;"/> 兑换奖励：按消耗扣除积分</view>
+    </view>
+  </view>
+
+<view class="section">
+  <view class="section-title">可兑换项目</view>
+  <block wx:for="{{redeemItems}}" wx:key="id">
+    <view class="card">
+      <view class="row">
+        <view class="col" style="flex:1;">
+          <view class="title">{{item.title}}</view>
+          <view class="chips">
+             <view class="chip"><icon type="info" size="18" style="vertical-align: middle; margin-right: 6rpx;"/> 消耗 {{item.cost}} 积分</view>
+               <view class="chip {{(user.totalPoints || 0) >= item.cost ? 'success' : 'warning'}}">
+                 <icon type="{{(user.totalPoints || 0) >= item.cost ? 'success_no_circle' : 'warn'}}" size="18" style="vertical-align: middle; margin-right: 6rpx;"/> {{(user.totalPoints || 0) >= item.cost ? '可兑换' : '积分不足'}}
+               </view>
+           </view>
+          <view class="meta">{{item.description}}</view>
+        </view>
+        <button size="mini" type="primary" data-id="{{item.id}}" bindtap="onRedeemTap" disabled="{{(user.totalPoints || 0) < item.cost}}">兑换</button>
+      </view>
+    </view>
+  </block>
+</view>
+
+<view class="section">
+  <view class="section-title">历史兑换记录</view>
+  <block wx:if="{{history.length > 0}}">
+    <view class="card">
+      <block wx:for="{{history}}" wx:key="index">
+        <view class="row" style="justify-content: space-between; padding: 6rpx 0;">
+          <view class="meta">{{item.date}}</view>
+          <view class="meta">{{item.title}} · -{{item.points}}积分</view>
+        </view>
+      </block>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="card">
+      <view class="meta">暂无兑换记录</view>
+    </view>
+  </block>
+</view>
+</view>

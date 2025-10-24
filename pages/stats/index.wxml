@@ -1,0 +1,65 @@
+<view class="container">
+  <view class="section">
+    <view class="section-title"><icon type="info" size="22" style="vertical-align: middle; margin-right: 6rpx;"/> {{periodLabel}}目标完成情况</view>
+  <view class="chips" style="margin-bottom: 16rpx;">
+    <view class="chip {{granularity==='day' ? 'primary' : ''}}" bindtap="setGranularity" data-g="day">日</view>
+    <view class="chip {{granularity==='week' ? 'primary' : ''}}" bindtap="setGranularity" data-g="week">周</view>
+    <view class="chip {{granularity==='month' ? 'primary' : ''}}" bindtap="setGranularity" data-g="month">月</view>
+    <view class="chip {{granularity==='year' ? 'primary' : ''}}" bindtap="setGranularity" data-g="year">年</view>
+    <view class="chip primary" bindtap="onExportExcel">导出Excel</view>
+  </view>
+    <view class="card">
+        <view class="meta"><icon type="success" size="18" style="vertical-align: middle; margin-right: 6rpx;"/> 该周期总打卡：{{periodCount}}次</view>
+      </view>
+    <block wx:for="{{stats}}" wx:key="id">
+      <view class="card">
+        <view class="title">{{item.name}}</view>
+        <view class="progress">
+          <view class="bar" style="width: {{item.weeklyPercent}}%"></view>
+        </view>
+        <view class="meta">
+          完成度：{{item.weeklyPercent}}%
+          <text style="float: right;">{{item.weeklyCount}}/{{item.weeklyTargetCount}}</text>
+        </view>
+      </view>
+    </block>
+  </view>
+  <view class="section">
+    <view class="section-title"><icon type="search" size="22" style="vertical-align: middle; margin-right: 6rpx;"/> 统计</view>
+    <view class="card">
+      <view class="chips">
+        <view class="chip">总积分：{{totalPoints}}</view>
+        <view class="chip">最近7天：{{recentCount}}次</view>
+      </view>
+    </view>
+    <view class="card">
+      <view class="chips">
+        <view class="chip">周期任务数：{{totalTaskCount}}</view>
+        <view class="chip">达成数：{{goalReachedCount}}</view>
+        <view class="chip">周期积分：{{periodPoints}}</view>
+        <view class="chip success" wx:if="{{goalAllTargetsMet}}"><icon type="success" size="18" style="vertical-align: middle; margin-right: 6rpx;"/> 本周目标全部达成</view>
+      </view>
+    </view>
+    <view class="card">
+      <view class="title">近7天打卡柱状图</view>
+      <view class="chart-bars">
+        <block wx:for="{{recentBars}}" wx:key="date">
+          <view class="chart-col">
+            <view class="chart-bar {{item.cls}}" style="height: {{item.h}}rpx;" title="{{item.label}}: {{item.count}}"></view>
+            <view class="chart-label">{{item.label}}</view>
+          </view>
+        </block>
+      </view>
+      <view class="meta">柱子高度按日打卡次数线性缩放</view>
+    </view>
+    <view class="card">
+      <view class="title">任务排行 TOP3</view>
+      <block wx:for="{{topTasks}}" wx:key="id">
+        <view class="row" style="justify-content: space-between; padding: 6rpx 0;">
+          <view>{{item.name}}</view>
+          <view class="meta">{{item.weeklyCount}}次</view>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>
